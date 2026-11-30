@@ -1,0 +1,2 @@
+V3.3 - Prototipo PWA
+Pubblicare tutti i file della cartella su hosting statico HTTPS. Aprire index.html online, attendere il completamento della cache e ricaricare. Chrome Android: menu > Installa app/Aggiungi a schermata Home. Edge/Chrome Windows: installazione dal menu. Testare offline dopo il primo caricamento. Le librerie sono scaricate dal CDN al primo avvio. Il salvataggio IndexedDB è locale al browser e non sostituisce le esportazioni JSON. Non aprire direttamente index.html come file locale per installare la PWA.
