@@ -1,4 +1,4 @@
-const CACHE='modellatore-4.3.5';
+const CACHE='modellatore-4.3.6';
 const SHELL='./index.html';
 const OPTIONAL=['./manifest.webmanifest','./icon-192.png','./icon-512.png','https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js','https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js','https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);const r=await fetch(SHELL,{cache:'reload'});if(!r.ok)throw Error('Index non disponibile');await c.put(SHELL,r);await Promise.allSettled(OPTIONAL.map(async url=>{let r=await caches.match(url);if(!r){const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),5000);try{r=await fetch(url,{signal:controller.signal});}finally{clearTimeout(timeout);}}if(r&&(r.ok||r.type==='opaque'))await c.put(url,r);}));await self.skipWaiting();})()));
